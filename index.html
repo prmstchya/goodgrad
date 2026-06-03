@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Graduation AL</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+overflow:hidden;
+font-family:Poppins;
+color:white;
+background:
+radial-gradient(circle at 20% 20%, #6d28d9 0%, transparent 35%),
+radial-gradient(circle at 80% 30%, #2563eb 0%, transparent 30%),
+radial-gradient(circle at 50% 80%, #9333ea 0%, transparent 40%),
+#040012;
+}
+
+/* =========================
+   STAR BACKGROUND
+========================= */
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:twinkle 4s infinite;
+opacity:.7;
+}
+
+@keyframes twinkle{
+50%{opacity:.2}
+}
+
+/* dust floating */
+.dust{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+filter:blur(1px);
+animation:float linear infinite;
+opacity:.3;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-100vh);}
+}
+
+/* meteor */
+.meteor{
+position:absolute;
+width:180px;
+height:2px;
+background:linear-gradient(90deg,white,transparent);
+transform:rotate(-35deg);
+animation:meteor 7s linear infinite;
+opacity:0;
+}
+
+@keyframes meteor{
+0%{top:-10%;left:-10%;opacity:0}
+10%{opacity:1}
+100%{top:120%;left:120%;opacity:0}
+}
+
+/* =========================
+   OPENING SCREEN
+========================= */
+#open{
+position:fixed;
+inset:0;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+z-index:99;
+padding:20px;
+}
+
+#open h1{
+font-family:Michroma;
+font-size:clamp(20px,5vw,40px);
+text-shadow:0 0 25px #60a5fa;
+}
+
+#open p{
+opacity:.8;
+margin-top:10px;
+font-size:clamp(12px,3vw,16px);
+}
+
+#open button{
+margin-top:30px;
+padding:15px 40px;
+border:none;
+border-radius:40px;
+font-weight:800;
+cursor:pointer;
+color:white;
+background:linear-gradient(90deg,#7c3aed,#3b82f6);
+box-shadow:0 0 25px #7c3aed;
+transition:.3s;
+font-size:clamp(13px,3vw,16px);
+}
+
+#open button:hover{
+transform:scale(1.1);
+}
+
+/* =========================
+   MAIN CARD
+========================= */
+#main{
+opacity:0;
+transition:1.5s;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.card{
+width:100%;
+max-width:900px;
+padding:clamp(20px,5vw,50px);
+text-align:center;
+
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(18px);
+border-radius:30px;
+
+border:1px solid rgba(255,255,255,.1);
+
+box-shadow:
+0 0 60px rgba(124,58,237,.3),
+0 0 120px rgba(59,130,246,.2);
+}
+
+/* TITLE */
+.title{
+font-family:Michroma;
+font-size:clamp(20px,5vw,36px);
+margin-bottom:20px;
+
+background:linear-gradient(90deg,#60a5fa,#c084fc,#f472b6);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* NAME */
+.name{
+font-size:clamp(28px,7vw,60px);
+font-weight:800;
+text-shadow:0 0 25px #a855f7;
+}
+
+/* FAIL */
+.fail{
+margin-top:20px;
+font-size:clamp(18px,5vw,28px);
+color:#fb7185;
+position:relative;
+display:inline-block;
+}
+
+.line{
+position:absolute;
+left:0;
+top:50%;
+height:5px;
+width:0;
+background:white;
+transform:rotate(-8deg);
+box-shadow:0 0 15px white;
+}
+
+/* PASS */
+.pass{
+margin-top:40px;
+font-size:clamp(22px,6vw,40px);
+font-weight:800;
+color:#4ade80;
+opacity:0;
+transform:scale(.5);
+text-shadow:
+0 0 10px #4ade80,
+0 0 30px #4ade80,
+0 0 60px #4ade80;
+}
+
+/* QUOTE */
+.quote{
+margin-top:30px;
+font-size:clamp(12px,3.5vw,18px);
+color:#e2e8f0;
+line-height:1.8;
+min-height:80px;
+font-style:italic;
+}
+
+/* FOOTER */
+.footer{
+margin-top:30px;
+font-size:clamp(11px,3vw,14px);
+opacity:.8;
+}
+
+/* CONFETTI */
+.confetti{
+position:absolute;
+width:8px;
+height:8px;
+animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(100vh) rotate(720deg);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- OPENING -->
+<div id="open">
+<h1>🌌 A MESSAGE FROM THE GALAXY</h1>
+<p>Untuk AL ✨</p>
+<button onclick="start()">BUKA PESAN 🚀</button>
+</div>
+
+<!-- EFFECT -->
+<div class="meteor"></div>
+
+<!-- MAIN -->
+<div id="main">
+<div class="card">
+
+<div class="title" id="title"></div>
+<div class="name" id="name"></div>
+
+<div class="fail">
+<span id="failText"></span>
+<div class="line" id="line"></div>
+</div>
+
+<div class="pass" id="pass"></div>
+
+<div class="quote" id="quote"></div>
+
+<div class="footer">Made with 💜 by Pram</div>
+
+</div>
+</div>
+
+<script>
+
+/* STAR + DUST */
+for(let i=0;i<160;i++){
+let s=document.createElement("div");
+s.className="star";
+s.style.left=Math.random()*100+"%";
+s.style.top=Math.random()*100+"%";
+document.body.appendChild(s);
+}
+
+for(let i=0;i<60;i++){
+let d=document.createElement("div");
+d.className="dust";
+d.style.left=Math.random()*100+"vw";
+d.style.animationDuration=(8+Math.random()*10)+"s";
+document.body.appendChild(d);
+}
+
+/* TYPEWRITER */
+function type(el,text,speed=60){
+return new Promise(r=>{
+let i=0;
+el.innerHTML="";
+function go(){
+if(i<text.length){
+el.innerHTML+=text[i++];
+setTimeout(go,speed);
+}else r();
+}
+go();
+});
+}
+
+function wait(ms){return new Promise(r=>setTimeout(r,ms));}
+
+/* CONFETTI */
+function confetti(){
+for(let i=0;i<120;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.top="-10px";
+c.style.background=["#4ade80","#60a5fa","#f472b6","#facc15","#a855f7"][Math.floor(Math.random()*5)];
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),3000);
+}
+}
+
+/* START */
+async function start(){
+
+document.getElementById("open").style.opacity="0";
+document.getElementById("open").style.pointerEvents="none";
+
+setTimeout(()=>{
+document.getElementById("main").style.opacity="1";
+},1000);
+
+await wait(1200);
+
+await type(title,"🎓 HAPPY GRADUATION 🎓",80);
+await type(name,"AL",150);
+
+await wait(500);
+
+await type(failText,"TIDAK LULUS",80);
+
+/* strike */
+setTimeout(()=>{
+line.style.width="100%";
+line.style.transition="1.3s";
+},500);
+
+await wait(1800);
+
+/* PASS */
+pass.style.opacity="1";
+pass.style.transform="scale(1)";
+await type(pass,"✨ LULUS ✨",120);
+
+confetti();
+
+await wait(800);
+
+await type(
+quote,
+"Selamat lulus dari SDT Krida Nusantara yaa, terima kasih 6 tahunnya. Semoga perjalanan berikutnya lebih indah, lebih kuat, dan lebih bersinar di masa depan ✨",
+35
+);
+
+}
+
+</script>
+
+</body>
+</html>
